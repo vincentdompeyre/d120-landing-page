@@ -15,12 +15,12 @@ export function PlanningBars() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute right-0 top-28 hidden w-[36%] pr-10 xl:block 2xl:pr-16"
+      className="pointer-events-none absolute right-0 top-28 hidden w-[32%] pr-10 xl:block 2xl:pr-16"
     >
       <div className="relative space-y-3">
         {pistes.map((piste, i) => (
           <div key={piste.nom} className="flex items-center gap-4">
-            <span className="w-6 font-mono text-xs text-secondary/50">{piste.nom}</span>
+            <span className="w-6 font-mono text-xs text-secondary/85">{piste.nom}</span>
             <div className="relative h-9 flex-1 rounded-md bg-border/30">
               <motion.div
                 className={`absolute inset-y-0 rounded-md ${piste.couleur}`}

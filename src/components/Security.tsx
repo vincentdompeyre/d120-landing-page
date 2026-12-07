@@ -52,9 +52,9 @@ export function Security() {
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <Reveal className="max-w-3xl mb-14">
           <Numero n="07" />
-          <div className="text-xs uppercase tracking-[0.2em] text-primary mb-6 font-bold">Sécurité</div>
+          <div className="text-xs uppercase tracking-[0.2em] text-primary-strong mb-6 font-bold">Sécurité</div>
           <Titre texte="Vos données restent en France, chez des hébergeurs certifiés." accent="en France" />
-          <p className="mt-6 text-lg text-secondary/70 leading-relaxed font-medium">
+          <p className="mt-6 text-lg text-secondary/85 leading-relaxed font-medium">
             D120 s'appuie sur deux plateformes reconnues. Leurs certifications de sécurité sont celles de
             nos hébergeurs.
           </p>
@@ -68,7 +68,7 @@ export function Security() {
               className="rounded-2xl border border-border/60 bg-accent/20 p-8 lg:p-10"
             >
               <img src={logo} alt={nom} className="h-7 w-auto" />
-              <p className="mt-6 flex items-center gap-2 text-base text-secondary/80">
+              <p className="mt-6 flex items-center gap-2 text-base text-secondary/85">
                 <Epingle />
                 Hébergement en France (Paris)
               </p>
@@ -90,17 +90,17 @@ export function Security() {
           {normes.map(({ titre, texte }) => (
             <motion.div key={titre} variants={staggerItem} className="py-6 border-t border-border/60">
               <h3 className="text-lg md:text-xl font-medium">{titre}</h3>
-              <p className="mt-3 text-base text-secondary/70 leading-relaxed">{texte}</p>
+              <p className="mt-3 text-base text-secondary/85 leading-relaxed">{texte}</p>
             </motion.div>
           ))}
         </StaggerGroup>
 
         <Reveal className="mt-8 max-w-3xl space-y-3">
-          <p className="text-sm text-secondary/60 leading-relaxed">
+          <p className="text-sm text-secondary/85 leading-relaxed">
             Quand vous interrogez vos données avec un assistant IA, elles sont traitées par l'éditeur de
             cet assistant, selon ses propres conditions : choisissez-le en conséquence.
           </p>
-          <p className="text-xs text-secondary/50 leading-relaxed">
+          <p className="text-xs text-secondary/85 leading-relaxed">
             Xano et Supabase sont des marques de leurs propriétaires. D120 n'est affilié à aucune de ces
             sociétés.
           </p>

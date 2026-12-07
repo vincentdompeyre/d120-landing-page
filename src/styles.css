@@ -23,6 +23,8 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-primary-strong: #C35128; /* petit texte orange sur fond clair : contraste 4,5 */
+  --color-primary-soft: #FFB89A; /* petit texte orange sur fond sombre : contraste 4,5 */
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);

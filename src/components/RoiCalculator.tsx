@@ -59,7 +59,7 @@ function Champ({
           onChange={(e) => onChange(e.target.value)}
           className={champ}
         />
-        <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-secondary/60">
+        <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-secondary/85">
           {unite}
         </span>
       </div>
@@ -69,6 +69,7 @@ function Champ({
 
 export function RoiCalculator({ ctaHref }: { ctaHref: string }) {
   const [pays, setPays] = useState<Pays>("FR");
+  const [pilote, setPilote] = useState(false); // pilote déjà ses marges projet par projet ?
   const [ca, setCa] = useState(String(ROI.caParDefautM));
   const [nbChargesDeProd, setNbChargesDeProd] = useState(String(ROI.chargesDeProdParDefaut));
   const [salaire, setSalaire] = useState(String(PAYS.FR.salaireBrutParDefaut));
@@ -100,13 +101,13 @@ export function RoiCalculator({ ctaHref }: { ctaHref: string }) {
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <Reveal className="max-w-2xl mb-14">
           <Numero n="02" />
-          <div className="text-xs uppercase tracking-[0.2em] text-primary mb-6 font-bold">
+          <div className="text-xs uppercase tracking-[0.2em] text-primary-strong mb-6 font-bold">
             Calculez votre gain
           </div>
           <Titre texte="Combien votre studio peut-il gagner ?" accent="gagner" />
-          <p className="mt-6 text-lg text-secondary/70 leading-relaxed font-medium">
+          <p className="mt-6 text-lg text-secondary/85 leading-relaxed font-medium">
             Deux chiffres suffisent pour estimer le gain, d'après les résultats constatés chez Anatole
-            Studio.
+            Studio avec un suivi de marge en temps réel.
           </p>
         </Reveal>
 
@@ -132,10 +133,36 @@ export function RoiCalculator({ ctaHref }: { ctaHref: string }) {
                     className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
                       pays === code
                         ? "bg-primary text-primary-foreground"
-                        : "text-secondary/70 hover:text-primary"
+                        : "text-secondary/85 hover:text-primary"
                     }`}
                   >
                     {code}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div id="roi-pilote-label" className="block text-sm font-medium text-secondary mb-2">
+                Pilotez-vous déjà vos marges projet par projet ?
+              </div>
+              <div
+                role="group"
+                aria-labelledby="roi-pilote-label"
+                className="inline-flex rounded-full border border-border bg-background p-1"
+              >
+                {([[false, "Pas vraiment"], [true, "Oui"]] as const).map(([valeur, libelle]) => (
+                  <button
+                    key={libelle}
+                    type="button"
+                    aria-pressed={pilote === valeur}
+                    onClick={() => setPilote(valeur)}
+                    className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
+                      pilote === valeur
+                        ? "bg-primary text-primary-foreground"
+                        : "text-secondary/85 hover:text-primary"
+                    }`}
+                  >
+                    {libelle}
                   </button>
                 ))}
               </div>
@@ -167,7 +194,7 @@ export function RoiCalculator({ ctaHref }: { ctaHref: string }) {
               onChange={setNbChargesDeProd}
               max={200}
             />
-            <details className="group text-sm text-secondary/70">
+            <details className="group text-sm text-secondary/85">
               <summary className="cursor-pointer select-none font-medium text-secondary hover:text-primary transition-colors">
                 Hypothèses de calcul
               </summary>
@@ -204,14 +231,16 @@ export function RoiCalculator({ ctaHref }: { ctaHref: string }) {
 
           <div className="lg:col-span-7 flex flex-col gap-6" aria-live="polite">
             <div className="rounded-2xl border border-primary/30 bg-background p-6 lg:p-8 shadow-xl">
-              <div className="text-xs uppercase tracking-[0.2em] text-primary font-bold">
+              <div className="text-xs uppercase tracking-[0.2em] text-primary-strong font-bold">
                 Gain de marge brute estimé
               </div>
               <div className="mt-4 font-display text-3xl md:text-4xl lg:text-5xl font-medium text-secondary leading-tight">
-                {caM > 0 ? (
+                {pilote ? (
+                  <span className="text-2xl md:text-3xl">Cela dépend de ce que vous pilotez déjà.</span>
+                ) : caM > 0 ? (
                   <>
                     {formatMontant(arrondir(margeMin, 1000), pays)}
-                    <span className="text-secondary/50"> à </span>
+                    <span className="text-secondary/85"> à </span>
                     <span className="text-primary">
                       {pays === "CH"
                         ? formatNombre(arrondir(margeMax, 1000))
@@ -222,19 +251,21 @@ export function RoiCalculator({ ctaHref }: { ctaHref: string }) {
                   "—"
                 )}
               </div>
-              <p className="mt-3 text-secondary/70 leading-relaxed">
-                par an, soit 5 à 10 % de votre chiffre d'affaires.
+              <p className="mt-3 text-secondary/85 leading-relaxed">
+                {pilote
+                  ? "Le gain constaté chez Anatole concerne un pilotage de départ limité : estimons le vôtre ensemble."
+                  : "par an, soit 5 à 10 % de votre chiffre d'affaires."}
               </p>
             </div>
 
             <div className="rounded-2xl border border-border/60 bg-background p-6 lg:p-8 shadow-xl">
-              <div className="text-xs uppercase tracking-[0.2em] text-primary font-bold">
+              <div className="text-xs uppercase tracking-[0.2em] text-primary-strong font-bold">
                 Temps libéré chez vos chargés de production
               </div>
               <div className="mt-4 font-display text-3xl md:text-4xl lg:text-5xl font-medium text-secondary leading-tight">
                 {personnes > 0 ? <>≈ {formatMontant(arrondir(montantTemps, 100), pays)}</> : "—"}
               </div>
-              <p className="mt-3 text-secondary/70 leading-relaxed">
+              <p className="mt-3 text-secondary/85 leading-relaxed">
                 {personnes > 0 ? (
                   <>
                     de temps de travail libéré par an : {formatNombre(heuresTemps)} h, soit{" "}
@@ -246,7 +277,7 @@ export function RoiCalculator({ ctaHref }: { ctaHref: string }) {
               </p>
             </div>
 
-            <p className="text-sm text-secondary/60 leading-relaxed">
+            <p className="text-sm text-secondary/85 leading-relaxed">
               Estimation indicative, fondée sur les résultats constatés chez Anatole Studio, client
               pilote de D120. Elle n'a pas de valeur contractuelle : vos gains réels dépendent de votre
               organisation.

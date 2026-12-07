@@ -4,7 +4,7 @@ import { useGsap } from "@/lib/useGsap";
 
 // Bandeau défilant : les domaines couverts par l'ERP. Décoratif (aria-hidden).
 // Il avance en continu ; quand on défile vite, il accélère et s'incline légèrement. Fixe si le mouvement est réduit.
-const mots = ["Planning", "Devis", "Budgets", "Conventions", "Marges", "Rémunérations", "Studios", "Dépenses"];
+const mots = ["Planning", "Devis", "Budgets", "Contrats", "Conventions", "Marges", "Rémunérations", "Studios", "Dépenses"];
 
 function Ligne() {
   return (

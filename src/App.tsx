@@ -35,7 +35,7 @@ function Header() {
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           />
         </a>
-        <nav className="hidden md:flex items-center gap-4 lg:gap-10 text-sm text-secondary/80">
+        <nav className="hidden md:flex items-center gap-4 lg:gap-10 text-sm text-secondary/85">
           <a href="#resultats" className="hover:text-primary transition-colors">Résultats</a>
           <a href="#enjeux" className="hover:text-primary transition-colors">Enjeux</a>
           <a href="#methode" className="hover:text-primary transition-colors">Méthode</a>
@@ -89,7 +89,7 @@ function Hero() {
       <PlanningBars />
       <motion.div style={{ y }} className="mx-auto max-w-6xl px-6 lg:px-10">
         <div className="max-w-4xl xl:max-w-3xl">
-          <div className="hero-eyebrow gsap-cache inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-primary mb-8 font-bold">
+          <div className="hero-eyebrow gsap-cache inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-primary-strong mb-8 font-bold">
             <span className="h-px w-8 bg-primary" />
             Pilotage de studio
           </div>
@@ -100,8 +100,8 @@ function Hero() {
             Gagnez <span className="text-primary">5&nbsp;à&nbsp;10&nbsp;% de marge brute</span> dans votre studio
             de production audiovisuelle.
           </h1>
-          <p className="hero-sub gsap-cache mt-8 text-lg md:text-xl text-secondary/70 max-w-2xl leading-relaxed font-medium">
-            Nous co-construisons avec vous le pilotage opérationnel et financier de votre studio : la marge de chaque projet, visible en temps réel. Résultat constaté chez Anatole Studio.
+          <p className="hero-sub gsap-cache mt-8 text-lg md:text-xl text-secondary/85 max-w-2xl leading-relaxed font-medium">
+            Nous co-construisons avec vous le pilotage opérationnel et financier de votre studio : la marge de chaque projet, visible en temps réel. Résultat constaté chez Anatole Studio. Votre gain dépend de votre point de départ : pilotez-vous déjà vos marges projet par projet ?
           </p>
           <div className="hero-cta gsap-cache mt-12 flex flex-wrap items-center gap-6">
             <a
@@ -127,7 +127,7 @@ function Proof() {
     <section className="py-16 border-y border-border/60 bg-accent/20 overflow-hidden">
       <Reveal className="mx-auto max-w-6xl px-6 lg:px-10">
         <div className="flex flex-col md:flex-row items-center gap-10 md:gap-6">
-          <div className="text-xs uppercase tracking-[0.2em] text-primary shrink-0 font-bold self-start md:self-auto">
+          <div className="text-xs uppercase tracking-[0.2em] text-primary-strong shrink-0 font-bold self-start md:self-auto">
             Déjà déployé
           </div>
           <p className="text-xl md:text-2xl font-display font-light text-secondary leading-snug">
@@ -158,10 +158,14 @@ function Results() {
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <Reveal className="max-w-2xl mb-14">
           <Numero n="01" />
-          <div className="text-xs uppercase tracking-[0.2em] text-primary mb-6 font-bold">
+          <div className="text-xs uppercase tracking-[0.2em] text-primary-soft mb-6 font-bold">
             Résultats constatés
           </div>
           <Titre texte="Ce que D120 change, chiffres à l'appui." accent="chiffres à l'appui" className="text-background" />
+          <p className="mt-6 text-lg text-background/75 leading-relaxed font-medium">
+            Constatés chez Anatole Studio. Votre gain dépend de votre point de départ : plus votre pilotage
+            des marges est aujourd'hui limité, plus il y a à gagner.
+          </p>
         </Reveal>
 
         <StaggerGroup className="grid md:grid-cols-2 gap-6" stagger={0.15}>
@@ -175,6 +179,7 @@ function Results() {
             <p className="mt-5 text-lg md:text-xl text-background/75 leading-snug font-medium">
               de marge brute gagnés sur l'année.
             </p>
+            <p className="mt-2 text-sm text-background/75">Avec un suivi de marge en temps réel, chez Anatole Studio.</p>
             <div className="mt-8" aria-hidden>
               <div className="relative h-3 overflow-hidden rounded-full bg-background/20">
                 <motion.div
@@ -193,7 +198,7 @@ function Results() {
                   transition={{ duration: 1.2, delay: 1.1, ease: [0.22, 1, 0.36, 1] }}
                 />
               </div>
-              <div className="mt-2 flex justify-between font-mono text-xs text-background/60">
+              <div className="mt-2 flex justify-between font-mono text-xs text-background/75">
                 <span>marge brute actuelle</span>
                 <span>+5 à +10 pts</span>
               </div>
@@ -209,6 +214,7 @@ function Results() {
             <p className="mt-5 text-lg md:text-xl text-background/75 leading-snug font-medium">
               gagnées chaque jour par chargé de production.
             </p>
+            <p className="mt-2 text-sm text-background/75">Avec D120, chez Anatole Studio.</p>
           </motion.div>
         </StaggerGroup>
 
@@ -226,6 +232,17 @@ function Results() {
             </figcaption>
           </figure>
         </Reveal>
+
+        <Reveal className="mt-10">
+          <a
+            href="/etude-de-cas-anatole-studio.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-base text-background/80 underline decoration-primary underline-offset-4 transition-colors hover:text-primary"
+          >
+            Lire l'étude de cas Anatole Studio (PDF)
+          </a>
+        </Reveal>
       </div>
     </section>
   );
@@ -235,7 +252,7 @@ const pains = [
   {
     n: "01",
     title: "Certains projets vous coûtent plus qu'ils ne rapportent. Vous ne savez pas lesquels.",
-    body: "Nous calculons la marge de chaque projet en temps réel — coûts RH, rémunérations externes, coûts fixes, dépenses IA — et nous la recalculons à chaque dépense. Vous corrigez la dérive pendant le projet, pas au bilan de fin d'année : chez Anatole, cela représente 5 à 10 % de marge brute gagnés sur l'année.",
+    body: "Nous calculons la marge de chaque projet en temps réel — coûts RH, rémunérations externes, coûts fixes, dépenses IA — et nous la recalculons à chaque dépense. Vous corrigez la dérive pendant le projet, pas au bilan de fin d'année : chez Anatole, le suivi de marge en temps réel a fait gagner 5 à 10 points de marge brute sur l'année.",
   },
   {
     n: "02",
@@ -245,7 +262,7 @@ const pains = [
   {
     n: "03",
     title: "Vos outils fonctionnent, mais ne se parlent pas.",
-    body: "Votre nouvel ERP devient la source de vérité — il est connecté à vos calendriers, votre CRM, vos outils RH. Vous évitez la double saisie et les erreurs, et chaque chiffre du pilotage s'appuie sur la même donnée.",
+    body: "Votre nouvel ERP devient la source de vérité. Nous le connectons, selon vos besoins, aux outils que vous utilisez déjà (calendrier, CRM, paie). Vous évitez la double saisie et les erreurs, et chaque chiffre du pilotage s'appuie sur la même donnée.",
   },
 ];
 
@@ -255,7 +272,7 @@ function Pains() {
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <Reveal className="max-w-2xl mb-20">
           <Numero n="03" />
-          <div className="text-xs uppercase tracking-[0.2em] text-primary mb-6 font-bold">Les enjeux</div>
+          <div className="text-xs uppercase tracking-[0.2em] text-primary-strong mb-6 font-bold">Les enjeux</div>
           <Titre texte="Trois angles morts qui coûtent de la marge aux studios." accent="de la marge" />
         </Reveal>
 
@@ -268,7 +285,7 @@ function Pains() {
             >
               <div className="absolute left-0 top-0 bottom-0 w-px bg-primary origin-top scale-y-0 transition-transform duration-500 ease-out group-hover:scale-y-100" />
               <div className="md:col-span-2">
-                <div className="text-sm font-display font-medium text-primary tracking-wider transition-transform duration-300 ease-out group-hover:translate-x-2">
+                <div className="text-sm font-display font-medium text-primary-strong tracking-wider transition-transform duration-300 ease-out group-hover:translate-x-2">
                   {p.n}
                 </div>
               </div>
@@ -276,7 +293,7 @@ function Pains() {
                 <h3 className="text-xl md:text-2xl font-medium leading-snug">{p.title}</h3>
               </div>
               <div className="md:col-span-4">
-                <p className="text-secondary/70 leading-relaxed font-normal">{p.body}</p>
+                <p className="text-secondary/85 leading-relaxed font-normal">{p.body}</p>
               </div>
             </motion.article>
           ))}
@@ -356,7 +373,7 @@ function Process() {
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <Reveal className="max-w-2xl mb-20">
           <Numero n="05" />
-          <div className="text-xs uppercase tracking-[0.2em] text-primary mb-6 font-bold">Méthode</div>
+          <div className="text-xs uppercase tracking-[0.2em] text-primary-strong mb-6 font-bold">Méthode</div>
           <Titre texte="Trois étapes pour un ERP qui rapporte de la marge." accent="de la marge" />
         </Reveal>
 
@@ -378,7 +395,7 @@ function Process() {
         <div className="proc-grid grid md:grid-cols-3 gap-10 lg:gap-12">
           {steps.map((s) => (
             <div key={s.n} className="proc-step group relative">
-              <div className="text-sm font-display font-medium text-primary tracking-wider mb-4 transition-transform duration-300 ease-out group-hover:translate-x-1">
+              <div className="text-sm font-display font-medium text-primary-strong tracking-wider mb-4 transition-transform duration-300 ease-out group-hover:translate-x-1">
                 {s.n}
               </div>
               <div className="flex items-center flex-wrap gap-3 mb-3">
@@ -386,16 +403,16 @@ function Process() {
                   {s.title}
                 </h3>
                 {s.price && (
-                  <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+                  <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary-strong">
                     {s.price}
                   </span>
                 )}
               </div>
-              <p className="text-secondary/70 leading-relaxed font-normal">{s.body}</p>
+              <p className="text-secondary/85 leading-relaxed font-normal">{s.body}</p>
               {s.items && (
                 <ul className="mt-5 space-y-2.5">
                   {s.items.map((item) => (
-                    <li key={item} className="flex gap-2.5 text-sm text-secondary/70 leading-relaxed">
+                    <li key={item} className="flex gap-2.5 text-sm text-secondary/85 leading-relaxed">
                       <span className="mt-2 h-1 w-1 rounded-full bg-primary shrink-0" />
                       {item}
                     </li>
@@ -403,7 +420,7 @@ function Process() {
                 </ul>
               )}
               {s.note && (
-                <p className="mt-5 text-sm text-secondary/50 italic">{s.note}</p>
+                <p className="mt-5 text-sm text-secondary/85 italic">{s.note}</p>
               )}
             </div>
           ))}
@@ -420,16 +437,16 @@ function About() {
         <div className="grid md:grid-cols-12 gap-12">
           <Reveal className="md:col-span-4">
             <Numero n="08" />
-          <div className="text-xs uppercase tracking-[0.2em] text-primary mb-6 font-bold">À propos</div>
+          <div className="text-xs uppercase tracking-[0.2em] text-primary-strong mb-6 font-bold">À propos</div>
             <Titre texte="Une méthode au service de votre marge." accent="votre marge" />
           </Reveal>
           <div className="md:col-span-8 md:pt-2">
-            <StaggerGroup className="space-y-6 text-lg text-secondary/80 leading-relaxed font-normal" stagger={0.15}>
+            <StaggerGroup className="space-y-6 text-lg text-secondary/85 leading-relaxed font-normal" stagger={0.15}>
               <motion.p variants={staggerItem}>
                 Ingénieur de formation, commercial pendant 6 ans, Vincent a un TDAH : il ne supporte pas l'information éparpillée. Il en a fait une méthode, <span className="text-secondary font-normal">centraliser, structurer, rendre lisible ce qui ne l'est pas.</span>
               </motion.p>
               <motion.p variants={staggerItem}>
-                Il l'a appliquée à la production audiovisuelle, un secteur exigeant, en pleine mutation avec l'IA, et encore très dépendant d'Excel pour piloter des projets complexes. Chez Anatole Studio, le résultat est mesuré : <span className="text-secondary font-normal">5 à 10&nbsp;% de marge brute gagnés sur l'année, et 1h30 gagnée chaque jour par chargé de production.</span>
+                Il l'a appliquée à la production audiovisuelle, un secteur exigeant, en pleine mutation avec l'IA, et encore très dépendant d'Excel pour piloter des projets complexes. Chez Anatole Studio, le résultat est mesuré : <span className="text-secondary font-normal">5 à 10&nbsp;points de marge brute gagnés sur l'année avec le suivi de marge en temps réel, et 1h30 gagnée chaque jour par chargé de production avec D120.</span>
               </motion.p>
               <motion.p variants={staggerItem}>
                 D120 est né de cette rencontre, entre une méthode et un métier qui en avait besoin.
@@ -479,7 +496,7 @@ function FinalCTA() {
 function Footer() {
   return (
     <footer className="border-t border-border/60 py-10">
-      <div className="mx-auto max-w-6xl px-6 lg:px-10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-secondary/60">
+      <div className="mx-auto max-w-6xl px-6 lg:px-10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-secondary/85">
         <div>
           <span className="font-display font-medium text-secondary">D120</span> — <a href="mailto:vincent@d120.fr" className="hover:text-primary transition-colors">vincent@d120.fr</a>
         </div>

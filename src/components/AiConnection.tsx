@@ -19,6 +19,7 @@ const production = [
   "Estimer les dépenses du projet",
   "Préparer le devis",
   "Créer le projet et pré-remplir ses dépenses",
+  "Lister les DPAE et les contrats à préparer avant les prochaines séances",
 ];
 
 const finance = [
@@ -52,7 +53,7 @@ function Colonne({
           </li>
         ))}
       </ul>
-      <p className="mt-8 rounded-xl border border-background/15 bg-background/5 px-5 py-4 text-sm md:text-base italic text-background/70 leading-relaxed">
+      <p className="mt-8 rounded-xl border border-background/15 bg-background/5 px-5 py-4 text-sm md:text-base italic text-background/75 leading-relaxed">
         «&nbsp;{exemple}&nbsp;»
       </p>
     </motion.div>
@@ -72,8 +73,8 @@ export function AiConnection() {
         <Reveal className="max-w-3xl">
           <Numero n="06" />
           <div className="mb-8 flex items-center gap-4">
-            <div className="text-xs uppercase tracking-[0.2em] text-primary font-bold">Connexion IA</div>
-            <span className="rounded-full border border-primary/50 px-3 py-1 text-xs font-medium text-primary">
+            <div className="text-xs uppercase tracking-[0.2em] text-primary-soft font-bold">Connexion IA</div>
+            <span className="rounded-full border border-primary/50 px-3 py-1 text-xs font-medium text-primary-soft">
               En préparation
             </span>
           </div>
@@ -86,7 +87,7 @@ export function AiConnection() {
         </Reveal>
 
         <Reveal className="mt-10 flex flex-wrap items-center gap-3">
-          <span className="mr-2 text-sm text-background/60">Pensé pour</span>
+          <span className="mr-2 text-sm text-background/75">Pensé pour</span>
           {assistants.map(({ nom, logo, taille }) => (
             <span
               key={nom}
@@ -96,7 +97,7 @@ export function AiConnection() {
               {nom}
             </span>
           ))}
-          <span className="ml-2 text-sm text-background/60">et tout assistant compatible MCP</span>
+          <span className="ml-2 text-sm text-background/75">et tout assistant compatible MCP</span>
         </Reveal>
 
         <StaggerGroup className="mt-14 grid md:grid-cols-2 gap-6" stagger={0.15}>
@@ -117,7 +118,7 @@ export function AiConnection() {
             Notre principe : l'assistant lit, prépare et propose. Rien n'est créé sans votre validation,
             et il ne voit que ce que vos droits d'accès autorisent.
           </p>
-          <p className="text-xs text-background/50 leading-relaxed">
+          <p className="text-xs text-background/75 leading-relaxed">
             Claude est une marque d'Anthropic, ChatGPT et le logo OpenAI sont des marques d'OpenAI,
             Mistral est une marque de Mistral AI. D120 n'est affilié à aucune de ces sociétés.
           </p>

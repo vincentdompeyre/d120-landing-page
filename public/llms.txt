@@ -1,9 +1,9 @@
 # D120
 
-> D120 co-construit avec les studios de production audiovisuelle un ERP sur-mesure pour piloter ressources, marges et arbitrages humain/IA. Résultat constaté chez Anatole Studio, client pilote : 5 à 10 % de marge brute gagnés sur l'année et 1h30 gagnée chaque jour par chargé de production.
+> D120 co-construit avec les studios de production audiovisuelle un ERP sur-mesure pour piloter ressources, marges et arbitrages humain/IA. Chez Anatole Studio, client pilote : 5 à 10 points de marge brute gagnés avec le suivi de marge en temps réel, et 1h30 gagnée chaque jour par chargé de production avec D120.
 
 D120 est un logiciel de gestion et de pilotage opérationnel et financier conçu pour les studios de production audiovisuelle. Il centralise la planification des ressources (studios, intervenants humains et IA), calcule la marge nette des projets en temps réel, et modélise les coûts des productions classiques, IA ou hybrides.
 
 ## Pages
 
-- [Accueil](/): Présentation de D120, résultats constatés, calculateur de gain (France et Suisse), enjeux des studios, estimation des rémunérations selon les conventions collectives applicables, sans paie (en préparation), connexion à l'IA via MCP (en préparation : Claude, ChatGPT, Mistral) sécurité (données hébergées en France chez des hébergeurs certifiés SOC 2 Type II et ISO 27001) et prise de rendez-vous.
+- [Accueil](/): Présentation de D120, résultats constatés, calculateur de gain (France et Suisse), enjeux des studios, estimation des rémunérations selon les conventions collectives applicables et rappels de DPAE, sans paie (en préparation), connexion à l'IA via MCP (en préparation : Claude, ChatGPT, Mistral) sécurité (données hébergées en France chez des hébergeurs certifiés SOC 2 Type II et ISO 27001) et prise de rendez-vous.
