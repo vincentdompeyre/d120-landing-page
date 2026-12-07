@@ -51,7 +51,7 @@ export function Security() {
     <section id="securite" className="py-20 lg:py-28 overflow-hidden">
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <Reveal className="max-w-3xl mb-14">
-          <Numero n="06" />
+          <Numero n="07" />
           <div className="text-xs uppercase tracking-[0.2em] text-primary mb-6 font-bold">Sécurité</div>
           <Titre texte="Vos données restent en France, chez des hébergeurs certifiés." accent="en France" />
           <p className="mt-6 text-lg text-secondary/70 leading-relaxed font-medium">

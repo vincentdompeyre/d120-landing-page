@@ -24,7 +24,7 @@ export function Playhead() {
       />
       <div
         aria-hidden
-        className="pointer-events-none fixed bottom-4 right-4 md:bottom-6 md:right-6 z-40 flex items-center gap-2 rounded-full border border-border/60 bg-background/85 px-3 py-1.5 font-mono text-xs text-secondary shadow-lg backdrop-blur-md"
+        className="pointer-events-none fixed bottom-6 right-6 z-40 hidden md:flex items-center gap-2 rounded-full border border-border/60 bg-background/85 px-3 py-1.5 font-mono text-xs text-secondary shadow-lg backdrop-blur-md"
       >
         <span className="h-2 w-2 rounded-full bg-primary motion-safe:animate-pulse" />
         REC

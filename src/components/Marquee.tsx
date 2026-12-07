@@ -1,5 +1,5 @@
 // Bandeau défilant : les domaines couverts par l'ERP. Décoratif (aria-hidden) ; fixe si le mouvement est réduit.
-const mots = ["Planning", "Budgets", "Marges", "Rémunérations", "Studios", "Dépenses"];
+const mots = ["Planning", "Devis", "Budgets", "Conventions", "Marges", "Rémunérations", "Studios", "Dépenses"];
 
 function Ligne() {
   return (

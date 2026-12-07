@@ -1,5 +1,4 @@
-import { useRef } from "react";
-import { motion, useInView, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import logo from "@/assets/d120-logo.png";
 import clientLogo from "@/assets/client-logo.png";
 import vincent from "@/assets/vincent.jpg";
@@ -15,41 +14,9 @@ import { Waveform } from "@/components/Waveform";
 import { Titre } from "@/components/Titre";
 import { Numero } from "@/components/Numero";
 import { Marquee } from "@/components/Marquee";
+import { Conventions } from "@/components/Conventions";
 
 const CAL_URL = "https://cal.com/vincent-dompeyre/rdv-de-decouverte";
-
-const VIMEO_ID = "1248818735";
-
-function DemoVideo() {
-  // Le lecteur Vimeo n'est chargé qu'à l'arrivée de la vidéo à l'écran : elle démarre alors au début.
-  const frameRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(frameRef, { once: true, amount: 0.4 });
-
-  return (
-    <section className="lg:py-28 bg-accent/20 overflow-hidden py-[40px]">
-      <div className="mx-auto max-w-6xl px-6 lg:px-10">
-        <Reveal className="max-w-2xl mb-16">
-          <div className="text-xs uppercase tracking-[0.2em] text-primary font-bold">Aperçu</div>
-        </Reveal>
-        <Reveal>
-          <div
-            ref={frameRef}
-            className="relative aspect-video rounded-2xl overflow-hidden border border-border/60 bg-background shadow-xl"
-          >
-            {inView && (
-              <iframe
-                src={`https://player.vimeo.com/video/${VIMEO_ID}?background=1&autoplay=1&loop=1&muted=1&byline=0&title=0&portrait=0`}
-                className="absolute inset-0 h-full w-full"
-                allow="autoplay; fullscreen; picture-in-picture"
-                title="Démo D120 — interface de pilotage"
-              />
-            )}
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
 
 function Header() {
   return (
@@ -350,7 +317,7 @@ function Process() {
     <section id="methode" className="lg:py-28 bg-accent/10 overflow-hidden py-[60px]">
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <Reveal className="max-w-2xl mb-20">
-          <Numero n="04" />
+          <Numero n="05" />
           <div className="text-xs uppercase tracking-[0.2em] text-primary mb-6 font-bold">Méthode</div>
           <Titre texte="Trois étapes pour un ERP qui rapporte de la marge." accent="de la marge" />
         </Reveal>
@@ -433,7 +400,7 @@ function About() {
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <div className="grid md:grid-cols-12 gap-12">
           <Reveal className="md:col-span-4">
-            <Numero n="07" />
+            <Numero n="08" />
           <div className="text-xs uppercase tracking-[0.2em] text-primary mb-6 font-bold">À propos</div>
             <Titre texte="Une méthode au service de votre marge." accent="votre marge" />
           </Reveal>
@@ -516,8 +483,8 @@ export default function App() {
         <Marquee />
         <RoiCalculator ctaHref={CAL_URL} />
         <Pains />
+        <Conventions />
         <Process />
-        <DemoVideo />
         <AiConnection />
         <Security />
         <About />

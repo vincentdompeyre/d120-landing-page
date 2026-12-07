@@ -70,7 +70,7 @@ export function AiConnection() {
       />
       <div className="relative mx-auto max-w-6xl px-6 lg:px-10">
         <Reveal className="max-w-3xl">
-          <Numero n="05" />
+          <Numero n="06" />
           <div className="mb-8 flex items-center gap-4">
             <div className="text-xs uppercase tracking-[0.2em] text-primary font-bold">Connexion IA</div>
             <span className="rounded-full border border-primary/50 px-3 py-1 text-xs font-medium text-primary">
