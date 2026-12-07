@@ -91,19 +91,9 @@
 }
 
 
-/* Bandeau défilant (Marquee) */
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee {
-  animation: marquee 40s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee {
-    animation: none;
-  }
+/* Contenu animé par GSAP : masqué tant que l'animation n'a pas pris la main (sans JavaScript, il reste visible) */
+.js .gsap-cache {
+  visibility: hidden;
 }
 
 /* Grain léger sur les sections sombres */

@@ -1,4 +1,7 @@
+import { useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { gsap, SplitText } from "@/lib/gsap";
+import { useGsap } from "@/lib/useGsap";
 import logo from "@/assets/d120-logo.png";
 import clientLogo from "@/assets/client-logo.png";
 import vincent from "@/assets/vincent.jpg";
@@ -54,46 +57,53 @@ function Header() {
 }
 
 function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const titreRef = useRef<HTMLHeadingElement>(null);
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 600], [0, -60]);
 
+  // Entrée en scène (GSAP) : l'étiquette, les mots du titre un à un, puis le texte et le bouton.
+  useGsap(ref, () => {
+    gsap.from(".hero-eyebrow", { autoAlpha: 0, y: 16, duration: 0.6, ease: "power3.out" });
+    SplitText.create(titreRef.current!, {
+      type: "lines,words",
+      mask: "lines",
+      autoSplit: true,
+      onSplit(decoupe) {
+        gsap.set(titreRef.current, { autoAlpha: 1 });
+        return gsap.from(decoupe.words, {
+          yPercent: 115,
+          duration: 0.95,
+          ease: "power4.out",
+          stagger: 0.06,
+          delay: 0.15,
+        });
+      },
+    });
+    gsap.from(".hero-sub", { autoAlpha: 0, y: 20, duration: 0.8, delay: 0.6, ease: "power3.out" });
+    gsap.from(".hero-cta", { autoAlpha: 0, y: 20, scale: 0.96, duration: 0.8, delay: 0.8, ease: "power3.out" });
+  });
+
   return (
-    <section id="top" className="relative lg:pt-36 lg:pb-44 overflow-hidden py-[40px]">
+    <section ref={ref} id="top" className="relative lg:pt-36 lg:pb-44 overflow-hidden py-[40px]">
       <PlanningBars />
       <motion.div style={{ y }} className="mx-auto max-w-6xl px-6 lg:px-10">
         <div className="max-w-4xl xl:max-w-3xl">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-primary mb-8 font-bold"
-          >
+          <div className="hero-eyebrow gsap-cache inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-primary mb-8 font-bold">
             <span className="h-px w-8 bg-primary" />
             Pilotage de studio
-          </motion.div>
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-medium leading-[1.05] text-secondary"
+          </div>
+          <h1
+            ref={titreRef}
+            className="gsap-cache text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-medium leading-[1.05] text-secondary"
           >
             Gagnez <span className="text-primary">5&nbsp;à&nbsp;10&nbsp;% de marge brute</span> dans votre studio
             de production audiovisuelle.
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-8 text-lg md:text-xl text-secondary/70 max-w-2xl leading-relaxed font-medium"
-          >
+          </h1>
+          <p className="hero-sub gsap-cache mt-8 text-lg md:text-xl text-secondary/70 max-w-2xl leading-relaxed font-medium">
             Nous co-construisons avec vous le pilotage opérationnel et financier de votre studio : la marge de chaque projet, visible en temps réel. Résultat constaté chez Anatole Studio.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-12 flex flex-wrap items-center gap-6"
-          >
+          </p>
+          <div className="hero-cta gsap-cache mt-12 flex flex-wrap items-center gap-6">
             <a
               href={CAL_URL}
               target="_blank"
@@ -105,7 +115,7 @@ function Hero() {
                 <path d="M1 8h14M9 2l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </a>
-          </motion.div>
+          </div>
         </div>
       </motion.div>
     </section>
@@ -313,8 +323,21 @@ const steps: Step[] = [
 ];
 
 function Process() {
+  const ref = useRef<HTMLElement>(null);
+
+  // Au fil du défilement (GSAP) : la ligne se dessine, les points s'allument et les étapes apparaissent l'une après l'autre.
+  useGsap(ref, () => {
+    const tl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: { trigger: ".proc-grid", start: "top 78%", end: "bottom 62%", scrub: 0.6 },
+    });
+    tl.fromTo(".proc-line", { scaleX: 0 }, { scaleX: 1, duration: 3 }, 0);
+    tl.fromTo(".proc-dot", { scale: 0.35, autoAlpha: 0.4 }, { scale: 1, autoAlpha: 1, duration: 0.4, ease: "back.out(2)", stagger: 1.05 }, 0);
+    tl.fromTo(".proc-step", { autoAlpha: 0.2, y: 36 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: "power2.out", stagger: 1 }, 0);
+  });
+
   return (
-    <section id="methode" className="lg:py-28 bg-accent/10 overflow-hidden py-[60px]">
+    <section ref={ref} id="methode" className="lg:py-28 bg-accent/10 overflow-hidden py-[60px]">
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <Reveal className="max-w-2xl mb-20">
           <Numero n="05" />
@@ -323,42 +346,23 @@ function Process() {
         </Reveal>
 
         <div className="relative mb-10 md:mb-14">
-          <motion.div
+          <div aria-hidden className="hidden md:block absolute top-1/2 left-0 right-0 h-px bg-border -translate-y-1/2" />
+          <div
             aria-hidden
-            className="hidden md:block absolute top-1/2 left-0 right-0 h-px bg-border -translate-y-1/2 origin-left"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            className="proc-line hidden md:block absolute top-1/2 left-0 right-0 h-px bg-primary -translate-y-1/2 origin-left"
           />
           <div className="hidden md:grid grid-cols-3 gap-10 lg:gap-12 relative">
-            {steps.map((s, i) => (
+            {steps.map((s) => (
               <div key={s.n} className="flex justify-start py-4">
-                <div className="relative h-3 w-3">
-                  <motion.span
-                    aria-hidden
-                    className="absolute inset-0 rounded-full bg-primary/50"
-                    initial={{ scale: 1, opacity: 0.6 }}
-                    whileInView={{ scale: 2.4, opacity: 0 }}
-                    viewport={{ once: true, amount: 0.6 }}
-                    transition={{ duration: 1.1, delay: 0.4 + i * 0.15, ease: "easeOut" }}
-                  />
-                  <motion.span
-                    className="relative block h-3 w-3 rounded-full bg-primary"
-                    initial={{ scale: 0 }}
-                    whileInView={{ scale: 1 }}
-                    viewport={{ once: true, amount: 0.6 }}
-                    transition={{ duration: 0.5, delay: 0.15 * i, ease: [0.22, 1, 0.36, 1] }}
-                  />
-                </div>
+                <span className="proc-dot relative block h-3 w-3 rounded-full bg-primary" />
               </div>
             ))}
           </div>
         </div>
 
-        <StaggerGroup className="grid md:grid-cols-3 gap-10 lg:gap-12" stagger={0.15}>
+        <div className="proc-grid grid md:grid-cols-3 gap-10 lg:gap-12">
           {steps.map((s) => (
-            <motion.div key={s.n} variants={staggerItem} className="group relative">
+            <div key={s.n} className="proc-step group relative">
               <div className="text-sm font-display font-medium text-primary tracking-wider mb-4 transition-transform duration-300 ease-out group-hover:translate-x-1">
                 {s.n}
               </div>
@@ -386,9 +390,9 @@ function Process() {
               {s.note && (
                 <p className="mt-5 text-sm text-secondary/50 italic">{s.note}</p>
               )}
-            </motion.div>
+            </div>
           ))}
-        </StaggerGroup>
+        </div>
       </div>
     </section>
   );

@@ -1,7 +1,9 @@
 import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { gsap, SplitText } from "@/lib/gsap";
+import { useGsap } from "@/lib/useGsap";
 
-// Titre de section : les mots apparaissent un à un, et le groupe de mots `accent` passe en italique serif orange.
+// Titre de section : à l'arrivée à l'écran, les mots montent un à un (GSAP SplitText), et le groupe de mots
+// `accent` est en italique serif orange. Le texte complet reste dans le HTML (robots, lecteurs d'écran).
 const base = "text-3xl md:text-4xl lg:text-5xl font-medium leading-tight";
 
 export function Titre({
@@ -13,40 +15,40 @@ export function Titre({
   accent?: string;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
-  // On observe le titre entier : les mots, cachés hors de leur cadre, ne seraient jamais détectés.
   const ref = useRef<HTMLHeadingElement>(null);
-  const visible = useInView(ref, { once: true, amount: "some" });
-  const debut = accent ? texte.indexOf(accent) : -1;
-  const parties =
-    accent && debut >= 0
-      ? [
-          { t: texte.slice(0, debut), accent: false },
-          { t: accent, accent: true },
-          { t: texte.slice(debut + accent.length), accent: false },
-        ]
-      : [{ t: texte, accent: false }];
 
-  let rang = 0;
+  useGsap(ref, () => {
+    const titre = ref.current!;
+    SplitText.create(titre, {
+      type: "lines,words",
+      mask: "lines",
+      autoSplit: true, // redécoupe au redimensionnement et au chargement des polices
+      onSplit(decoupe) {
+        gsap.set(titre, { autoAlpha: 1 });
+        return gsap.from(decoupe.words, {
+          yPercent: 115,
+          duration: 0.85,
+          ease: "power4.out",
+          stagger: 0.05,
+          scrollTrigger: { trigger: titre, start: "top 88%", once: true },
+        });
+      },
+    });
+  });
+
+  const debut = accent ? texte.indexOf(accent) : -1;
   return (
-    <h2 ref={ref} className={`${base} ${className}`}>
-      {parties.map((partie, p) =>
-        partie.t.split(/(\s+)/).map((mot, i) =>
-          /^\s*$/.test(mot) ? (
-            mot
-          ) : (
-            <span key={`${p}-${i}`} className="inline-block overflow-hidden align-bottom pb-[0.14em] -mb-[0.14em]">
-              <motion.span
-                className={`inline-block ${partie.accent ? "font-serif italic font-normal text-primary text-[1.12em] leading-[1.05]" : ""}`}
-                initial={{ y: reduce ? "0%" : "115%" }}
-                animate={{ y: visible || reduce ? "0%" : "115%" }}
-                transition={{ duration: 0.75, delay: 0.05 * rang++, ease: [0.22, 1, 0.36, 1] }}
-              >
-                {mot}
-              </motion.span>
-            </span>
-          ),
-        ),
+    <h2 ref={ref} className={`gsap-cache ${base} ${className}`}>
+      {accent && debut >= 0 ? (
+        <>
+          {texte.slice(0, debut)}
+          <span className="font-serif italic font-normal text-primary text-[1.12em] leading-[1.05]">
+            {accent}
+          </span>
+          {texte.slice(debut + accent.length)}
+        </>
+      ) : (
+        texte
       )}
     </h2>
   );

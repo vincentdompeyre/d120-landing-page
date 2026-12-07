@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Reveal } from "@/components/Reveal";
+import { useChiffreAnime } from "@/lib/useChiffreAnime";
 import { Titre } from "@/components/Titre";
 import { Numero } from "@/components/Numero";
 import {
@@ -86,7 +87,13 @@ export function RoiCalculator({ ctaHref }: { ctaHref: string }) {
 
   const marge = gainMarge(caM * 1_000_000);
   const temps = gainTemps(personnes, salaireBrut, pays);
-  const postes = Math.round(temps.postes * 10) / 10;
+  // Les montants glissent vers leur nouvelle valeur (GSAP) quand on modifie un champ ou le pays.
+  const margeMin = useChiffreAnime(marge.min);
+  const margeMax = useChiffreAnime(marge.max);
+  const montantTemps = useChiffreAnime(temps.montant);
+  const heuresTemps = useChiffreAnime(temps.heures);
+  const postesAnimes = useChiffreAnime(temps.postes);
+  const postes = Math.round(postesAnimes * 10) / 10;
 
   return (
     <section id="calculateur" className="py-20 lg:py-28 bg-accent/20 border-y border-border/60 overflow-hidden">
@@ -203,12 +210,12 @@ export function RoiCalculator({ ctaHref }: { ctaHref: string }) {
               <div className="mt-4 font-display text-3xl md:text-4xl lg:text-5xl font-medium text-secondary leading-tight">
                 {caM > 0 ? (
                   <>
-                    {formatMontant(arrondir(marge.min, 1000), pays)}
+                    {formatMontant(arrondir(margeMin, 1000), pays)}
                     <span className="text-secondary/50"> à </span>
                     <span className="text-primary">
                       {pays === "CH"
-                        ? formatNombre(arrondir(marge.max, 1000))
-                        : formatMontant(arrondir(marge.max, 1000), pays)}
+                        ? formatNombre(arrondir(margeMax, 1000))
+                        : formatMontant(arrondir(margeMax, 1000), pays)}
                     </span>
                   </>
                 ) : (
@@ -225,12 +232,12 @@ export function RoiCalculator({ ctaHref }: { ctaHref: string }) {
                 Temps libéré chez vos chargés de production
               </div>
               <div className="mt-4 font-display text-3xl md:text-4xl lg:text-5xl font-medium text-secondary leading-tight">
-                {personnes > 0 ? <>≈ {formatMontant(arrondir(temps.montant, 100), pays)}</> : "—"}
+                {personnes > 0 ? <>≈ {formatMontant(arrondir(montantTemps, 100), pays)}</> : "—"}
               </div>
               <p className="mt-3 text-secondary/70 leading-relaxed">
                 {personnes > 0 ? (
                   <>
-                    de temps de travail libéré par an : {formatNombre(temps.heures)} h, soit{" "}
+                    de temps de travail libéré par an : {formatNombre(heuresTemps)} h, soit{" "}
                     {String(postes).replace(".", ",")} poste{postes >= 2 ? "s" : ""} à temps plein.
                   </>
                 ) : (
