@@ -9,17 +9,17 @@ const principes = [
   {
     titre: "Estimer, pas payer",
     texte:
-      "D120 calcule le coût prévisionnel de vos rémunérations. La paie, les bulletins et les déclarations restent dans votre outil de paie ou chez votre expert-comptable.",
+      "D120 est conçu pour calculer le coût prévisionnel de vos rémunérations. La paie, les bulletins et les déclarations resteront dans votre outil de paie ou chez votre expert-comptable.",
   },
   {
     titre: "Selon la convention qui vous concerne",
     texte:
-      "Doublage, production audiovisuelle, télévision : la convention applicable dépend de votre structure et du type de projet. D120 se paramètre sur celle qui s'applique à vous.",
+      "Doublage, production audiovisuelle, télévision : la convention applicable dépend de votre structure et du type de projet. D120 se paramétrera sur celle qui s'applique à vous.",
   },
   {
     titre: "Une estimation que l'on peut contrôler",
     texte:
-      "Chaque estimation s'appuie sur un barème et des règles identifiables, que vous pouvez vérifier et ajuster avant de remettre votre devis.",
+      "Chaque estimation s'appuiera sur un barème et des règles identifiables, que vous pourrez vérifier et ajuster avant de remettre votre devis.",
   },
 ];
 
@@ -32,7 +32,12 @@ export function Conventions() {
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <Reveal className="max-w-3xl mb-14">
           <Numero n="04" />
-          <div className="text-xs uppercase tracking-[0.2em] text-primary mb-6 font-bold">Conventions</div>
+          <div className="mb-6 flex items-center gap-4">
+            <div className="text-xs uppercase tracking-[0.2em] text-primary font-bold">Conventions</div>
+            <span className="rounded-full border border-primary/50 px-3 py-1 text-xs font-medium text-primary">
+              En préparation
+            </span>
+          </div>
           <Titre
             texte="Estimez vos rémunérations selon les conventions, sans faire la paie."
             accent="sans faire la paie"
