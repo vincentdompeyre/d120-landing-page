@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Reveal } from "@/components/Reveal";
+import { Titre } from "@/components/Titre";
+import { Numero } from "@/components/Numero";
 import {
   PAYS,
   ROI,
@@ -90,12 +92,11 @@ export function RoiCalculator({ ctaHref }: { ctaHref: string }) {
     <section id="calculateur" className="py-20 lg:py-28 bg-accent/20 border-y border-border/60 overflow-hidden">
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <Reveal className="max-w-2xl mb-14">
+          <Numero n="02" />
           <div className="text-xs uppercase tracking-[0.2em] text-primary mb-6 font-bold">
             Calculez votre gain
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium leading-tight">
-            Combien votre studio peut-il gagner ?
-          </h2>
+          <Titre texte="Combien votre studio peut-il gagner ?" accent="gagner" />
           <p className="mt-6 text-lg text-secondary/70 leading-relaxed font-medium">
             Deux chiffres suffisent pour estimer le gain, d'après les résultats constatés chez Anatole
             Studio.

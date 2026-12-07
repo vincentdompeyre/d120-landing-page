@@ -12,6 +12,9 @@ import { Playhead } from "@/components/Playhead";
 import { Odometer } from "@/components/Odometer";
 import { PlanningBars } from "@/components/PlanningBars";
 import { Waveform } from "@/components/Waveform";
+import { Titre } from "@/components/Titre";
+import { Numero } from "@/components/Numero";
+import { Marquee } from "@/components/Marquee";
 
 const CAL_URL = "https://cal.com/vincent-dompeyre/rdv-de-decouverte";
 
@@ -174,32 +177,31 @@ function Proof() {
 
 function Results() {
   return (
-    <section id="resultats" className="py-20 lg:py-28 overflow-hidden">
+    <section id="resultats" className="grain py-20 lg:py-28 bg-secondary text-background overflow-hidden">
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <Reveal className="max-w-2xl mb-14">
+          <Numero n="01" />
           <div className="text-xs uppercase tracking-[0.2em] text-primary mb-6 font-bold">
             Résultats constatés
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium leading-tight">
-            Ce que D120 change, chiffres à l'appui.
-          </h2>
+          <Titre texte="Ce que D120 change, chiffres à l'appui." accent="chiffres à l'appui" className="text-background" />
         </Reveal>
 
         <StaggerGroup className="grid md:grid-cols-2 gap-6" stagger={0.15}>
           <motion.div
             variants={staggerItem}
-            className="rounded-2xl border border-border/60 bg-accent/20 p-8 lg:p-10"
+            className="rounded-2xl border border-background/15 bg-background/5 p-8 lg:p-10"
           >
             <div className="font-display text-5xl lg:text-6xl font-medium text-primary leading-none">
               <Odometer texte={"5 à 10\u00a0%"} />
             </div>
-            <p className="mt-5 text-lg md:text-xl text-secondary/75 leading-snug font-medium">
+            <p className="mt-5 text-lg md:text-xl text-background/75 leading-snug font-medium">
               de marge brute gagnés sur l'année.
             </p>
             <div className="mt-8" aria-hidden>
-              <div className="relative h-3 overflow-hidden rounded-full bg-border/50">
+              <div className="relative h-3 overflow-hidden rounded-full bg-background/20">
                 <motion.div
-                  className="absolute inset-y-0 left-0 rounded-full bg-secondary/40"
+                  className="absolute inset-y-0 left-0 rounded-full bg-background/45"
                   initial={{ width: "0%" }}
                   whileInView={{ width: "62%" }}
                   viewport={{ once: true, amount: 0.6 }}
@@ -214,7 +216,7 @@ function Results() {
                   transition={{ duration: 1.2, delay: 1.1, ease: [0.22, 1, 0.36, 1] }}
                 />
               </div>
-              <div className="mt-2 flex justify-between font-mono text-xs text-secondary/60">
+              <div className="mt-2 flex justify-between font-mono text-xs text-background/60">
                 <span>marge brute actuelle</span>
                 <span>+5 à +10 pts</span>
               </div>
@@ -222,12 +224,12 @@ function Results() {
           </motion.div>
           <motion.div
             variants={staggerItem}
-            className="rounded-2xl border border-border/60 bg-accent/20 p-8 lg:p-10"
+            className="rounded-2xl border border-background/15 bg-background/5 p-8 lg:p-10"
           >
             <div className="font-display text-5xl lg:text-6xl font-medium text-primary leading-none">
               <Odometer texte="1h30" />
             </div>
-            <p className="mt-5 text-lg md:text-xl text-secondary/75 leading-snug font-medium">
+            <p className="mt-5 text-lg md:text-xl text-background/75 leading-snug font-medium">
               gagnées chaque jour par chargé de production.
             </p>
           </motion.div>
@@ -235,13 +237,13 @@ function Results() {
 
         <Reveal className="mt-14 lg:mt-20">
           <figure className="max-w-4xl">
-            <blockquote className="font-display text-2xl md:text-3xl lg:text-4xl font-light leading-snug text-secondary">
+            <blockquote className="font-display text-2xl md:text-3xl lg:text-4xl font-light leading-snug text-background">
               «&nbsp;On gagne entre 5 et 10&nbsp;% de marge brute sur l'année. C'est l'effet compteur.&nbsp;»
             </blockquote>
-            <figcaption className="mt-8 flex items-center gap-4 text-base text-secondary/75">
+            <figcaption className="mt-8 flex items-center gap-4 text-base text-background/75">
               <span className="h-px w-10 bg-primary shrink-0" />
               <span>
-                <span className="font-medium text-secondary">Vincent Veyrié</span>, directeur général,
+                <span className="font-medium text-background">Vincent Veyrié</span>, directeur général,
                 Anatole Studio
               </span>
             </figcaption>
@@ -275,10 +277,9 @@ function Pains() {
     <section id="enjeux" className="lg:py-28 overflow-hidden py-[60px]">
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <Reveal className="max-w-2xl mb-20">
+          <Numero n="03" />
           <div className="text-xs uppercase tracking-[0.2em] text-primary mb-6 font-bold">Les enjeux</div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium leading-tight">
-            Trois angles morts qui coûtent de la marge aux studios.
-          </h2>
+          <Titre texte="Trois angles morts qui coûtent de la marge aux studios." accent="de la marge" />
         </Reveal>
 
         <StaggerGroup className="space-y-px" stagger={0.15}>
@@ -349,10 +350,9 @@ function Process() {
     <section id="methode" className="lg:py-28 bg-accent/10 overflow-hidden py-[60px]">
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <Reveal className="max-w-2xl mb-20">
+          <Numero n="04" />
           <div className="text-xs uppercase tracking-[0.2em] text-primary mb-6 font-bold">Méthode</div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium leading-tight">
-            Trois étapes pour un ERP qui rapporte de la marge.
-          </h2>
+          <Titre texte="Trois étapes pour un ERP qui rapporte de la marge." accent="de la marge" />
         </Reveal>
 
         <div className="relative mb-10 md:mb-14">
@@ -433,8 +433,9 @@ function About() {
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <div className="grid md:grid-cols-12 gap-12">
           <Reveal className="md:col-span-4">
-            <div className="text-xs uppercase tracking-[0.2em] text-primary mb-6 font-bold">À propos</div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium leading-tight">Une méthode au service de votre marge.</h2>
+            <Numero n="07" />
+          <div className="text-xs uppercase tracking-[0.2em] text-primary mb-6 font-bold">À propos</div>
+            <Titre texte="Une méthode au service de votre marge." accent="votre marge" />
           </Reveal>
           <div className="md:col-span-8 md:pt-2">
             <StaggerGroup className="space-y-6 text-lg text-secondary/80 leading-relaxed font-normal" stagger={0.15}>
@@ -512,6 +513,7 @@ export default function App() {
         <Waveform />
         <Proof />
         <Results />
+        <Marquee />
         <RoiCalculator ctaHref={CAL_URL} />
         <Pains />
         <Process />

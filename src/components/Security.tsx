@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { Reveal, StaggerGroup, staggerItem } from "@/components/Reveal";
+import { Titre } from "@/components/Titre";
+import { Numero } from "@/components/Numero";
 import supabase from "@/assets/securite/supabase.svg";
 import xano from "@/assets/securite/xano.svg";
 
@@ -49,10 +51,9 @@ export function Security() {
     <section id="securite" className="py-20 lg:py-28 overflow-hidden">
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <Reveal className="max-w-3xl mb-14">
+          <Numero n="06" />
           <div className="text-xs uppercase tracking-[0.2em] text-primary mb-6 font-bold">Sécurité</div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium leading-tight">
-            Vos données restent en France, chez des hébergeurs certifiés.
-          </h2>
+          <Titre texte="Vos données restent en France, chez des hébergeurs certifiés." accent="en France" />
           <p className="mt-6 text-lg text-secondary/70 leading-relaxed font-medium">
             D120 s'appuie sur deux plateformes reconnues. Leurs certifications de sécurité sont celles de
             nos hébergeurs.

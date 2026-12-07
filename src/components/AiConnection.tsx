@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { Reveal, StaggerGroup, staggerItem } from "@/components/Reveal";
+import { Titre } from "@/components/Titre";
+import { Numero } from "@/components/Numero";
 import claude from "@/assets/ia/claude.svg";
 import chatgpt from "@/assets/ia/chatgpt.svg";
 import mistral from "@/assets/ia/mistral.svg";
@@ -59,7 +61,7 @@ function Colonne({
 
 export function AiConnection() {
   return (
-    <section id="ia" className="relative py-20 lg:py-28 bg-secondary text-background overflow-hidden">
+    <section id="ia" className="grain relative py-20 lg:py-28 bg-secondary text-background overflow-hidden">
       <motion.div
         aria-hidden
         className="absolute -right-24 top-1/2 -translate-y-1/2 w-[28rem] h-[28rem] rounded-full bg-primary/20 blur-3xl pointer-events-none"
@@ -68,15 +70,14 @@ export function AiConnection() {
       />
       <div className="relative mx-auto max-w-6xl px-6 lg:px-10">
         <Reveal className="max-w-3xl">
+          <Numero n="05" />
           <div className="mb-8 flex items-center gap-4">
             <div className="text-xs uppercase tracking-[0.2em] text-primary font-bold">Connexion IA</div>
             <span className="rounded-full border border-primary/50 px-3 py-1 text-xs font-medium text-primary">
               En préparation
             </span>
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium leading-tight text-background">
-            Interrogez votre ERP avec l'IA de votre choix.
-          </h2>
+          <Titre texte="Interrogez votre ERP avec l'IA de votre choix." accent="l'IA de votre choix" className="text-background" />
           <p className="mt-10 text-lg md:text-xl text-background/75 leading-relaxed font-normal">
             Grâce au standard MCP, D120 prépare la connexion de vos données à votre assistant IA : vous
             posez une question en français, ou vous lui confiez une tâche. Il lit, prépare et propose ;
