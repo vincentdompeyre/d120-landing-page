@@ -325,15 +325,30 @@ const steps: Step[] = [
 function Process() {
   const ref = useRef<HTMLElement>(null);
 
-  // Au fil du défilement (GSAP) : la ligne se dessine, les points s'allument et les étapes apparaissent l'une après l'autre.
+  // Au fil du défilement (GSAP) : la ligne se dessine, les points s'allument et les étapes apparaissent.
+  // La séquence est terminée quand le haut des étapes atteint 40 % de l'écran, donc avant qu'on les dépasse.
   useGsap(ref, () => {
-    const tl = gsap.timeline({
-      defaults: { ease: "none" },
-      scrollTrigger: { trigger: ".proc-grid", start: "top 78%", end: "bottom 62%", scrub: 0.6 },
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 768px)", () => {
+      const tl = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: { trigger: ".proc-grid", start: "top 90%", end: "top 40%", scrub: 0.5 },
+      });
+      tl.fromTo(".proc-line", { scaleX: 0 }, { scaleX: 1, duration: 3 }, 0);
+      tl.fromTo(".proc-dot", { scale: 0.35, autoAlpha: 0.4 }, { scale: 1, autoAlpha: 1, duration: 0.4, ease: "back.out(2)", stagger: 0.9 }, 0);
+      tl.fromTo(".proc-step", { autoAlpha: 0.25, y: 28 }, { autoAlpha: 1, y: 0, duration: 1.2, ease: "power2.out", stagger: 0.8 }, 0);
     });
-    tl.fromTo(".proc-line", { scaleX: 0 }, { scaleX: 1, duration: 3 }, 0);
-    tl.fromTo(".proc-dot", { scale: 0.35, autoAlpha: 0.4 }, { scale: 1, autoAlpha: 1, duration: 0.4, ease: "back.out(2)", stagger: 1.05 }, 0);
-    tl.fromTo(".proc-step", { autoAlpha: 0.2, y: 36 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: "power2.out", stagger: 1 }, 0);
+    mm.add("(max-width: 767px)", () => {
+      // Étapes empilées : chacune apparaît quand elle arrive à l'écran.
+      gsap.utils.toArray<HTMLElement>(".proc-step").forEach((etape) => {
+        gsap.fromTo(
+          etape,
+          { autoAlpha: 0.25, y: 28 },
+          { autoAlpha: 1, y: 0, ease: "power2.out", scrollTrigger: { trigger: etape, start: "top 90%", end: "top 65%", scrub: 0.4 } },
+        );
+      });
+    });
+    return () => mm.revert();
   });
 
   return (
