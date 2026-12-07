@@ -8,6 +8,10 @@ import { AnimatedNumber } from "@/components/AnimatedNumber";
 import { RoiCalculator } from "@/components/RoiCalculator";
 import { AiConnection } from "@/components/AiConnection";
 import { Security } from "@/components/Security";
+import { Playhead } from "@/components/Playhead";
+import { Odometer } from "@/components/Odometer";
+import { PlanningBars } from "@/components/PlanningBars";
+import { Waveform } from "@/components/Waveform";
 
 const CAL_URL = "https://cal.com/vincent-dompeyre/rdv-de-decouverte";
 
@@ -41,17 +45,6 @@ function DemoVideo() {
         </Reveal>
       </div>
     </section>
-  );
-}
-
-function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 25, mass: 0.3 });
-  return (
-    <motion.div
-      style={{ scaleX, transformOrigin: "0% 50%" }}
-      className="fixed top-0 left-0 right-0 h-[2px] bg-primary z-50"
-    />
   );
 }
 
@@ -96,8 +89,9 @@ function Hero() {
 
   return (
     <section id="top" className="relative lg:pt-36 lg:pb-44 overflow-hidden py-[40px]">
+      <PlanningBars />
       <motion.div style={{ y }} className="mx-auto max-w-6xl px-6 lg:px-10">
-        <div className="max-w-4xl">
+        <div className="max-w-4xl xl:max-w-3xl">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -197,18 +191,41 @@ function Results() {
             className="rounded-2xl border border-border/60 bg-accent/20 p-8 lg:p-10"
           >
             <div className="font-display text-5xl lg:text-6xl font-medium text-primary leading-none">
-              <AnimatedNumber value={5} /> à <AnimatedNumber value={10} />&nbsp;%
+              <Odometer texte={"5 à 10\u00a0%"} />
             </div>
             <p className="mt-5 text-lg md:text-xl text-secondary/75 leading-snug font-medium">
               de marge brute gagnés sur l'année.
             </p>
+            <div className="mt-8" aria-hidden>
+              <div className="relative h-3 overflow-hidden rounded-full bg-border/50">
+                <motion.div
+                  className="absolute inset-y-0 left-0 rounded-full bg-secondary/40"
+                  initial={{ width: "0%" }}
+                  whileInView={{ width: "62%" }}
+                  viewport={{ once: true, amount: 0.6 }}
+                  transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+                />
+                <motion.div
+                  className="absolute inset-y-0 rounded-full bg-primary"
+                  style={{ left: "62%" }}
+                  initial={{ width: "0%" }}
+                  whileInView={{ width: "10%" }}
+                  viewport={{ once: true, amount: 0.6 }}
+                  transition={{ duration: 1.2, delay: 1.1, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </div>
+              <div className="mt-2 flex justify-between font-mono text-xs text-secondary/60">
+                <span>marge brute actuelle</span>
+                <span>+5 à +10 pts</span>
+              </div>
+            </div>
           </motion.div>
           <motion.div
             variants={staggerItem}
             className="rounded-2xl border border-border/60 bg-accent/20 p-8 lg:p-10"
           >
             <div className="font-display text-5xl lg:text-6xl font-medium text-primary leading-none">
-              1h30
+              <Odometer texte="1h30" />
             </div>
             <p className="mt-5 text-lg md:text-xl text-secondary/75 leading-snug font-medium">
               gagnées chaque jour par chargé de production.
@@ -488,10 +505,11 @@ function Footer() {
 export default function App() {
   return (
     <div className="min-h-screen bg-background">
-      <ScrollProgress />
+      <Playhead />
       <Header />
       <main>
         <Hero />
+        <Waveform />
         <Proof />
         <Results />
         <RoiCalculator ctaHref={CAL_URL} />
